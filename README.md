@@ -37,18 +37,6 @@ An AI-powered SaaS application that generates ATS-optimized resumes aligned with
 - **CI/CD**: GitHub Actions
 - **Containerization**: Docker
 
-## 💰 Cost Estimation
-
-For minimal usage (< 100 resumes/month):
-- **Cloud Run**: ~$0-5/month (scales to zero)
-- **Cloud Storage**: ~$0.50/month
-- **Container Registry**: ~$0.50/month
-- **Networking**: ~$1/month
-- **Total**: ~$2-7/month
-
-For moderate usage (1000 resumes/month):
-- **Total**: ~$15-30/month
-
 ## 🛠️ Prerequisites
 
 - Google Cloud Platform account with billing enabled
