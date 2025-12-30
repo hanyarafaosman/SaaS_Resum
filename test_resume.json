@@ -1,0 +1,30 @@
+{
+  "personalInfo": {
+    "fullName": "John Doe",
+    "email": "john@example.com",
+    "phone": "+1234567890",
+    "location": "San Francisco, CA",
+    "linkedin": "linkedin.com/in/johndoe"
+  },
+  "summary": "Software Engineer with 5 years of experience",
+  "experience": [
+    {
+      "company": "Tech Corp",
+      "position": "Senior Developer",
+      "startDate": "2020-01",
+      "endDate": "Present",
+      "responsibilities": ["Developed web applications", "Led team of 3 developers"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "State University",
+      "degree": "BS Computer Science",
+      "graduationDate": "2019"
+    }
+  ],
+  "skills": {
+    "technical": ["Python", "JavaScript", "React"],
+    "soft": ["Leadership", "Communication"]
+  }
+}

@@ -1,0 +1,2 @@
+& "C:\Users\hanya\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" projects create resume-saas-gen --name="Resume Generator"
+

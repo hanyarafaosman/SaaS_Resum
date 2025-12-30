@@ -1,0 +1,13 @@
+{
+  "name": "resume-generator-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for AI Resume Generator SaaS",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": ["resume", "ai", "generator"],
+  "author": "",
+  "license": "MIT"
+}

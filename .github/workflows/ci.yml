@@ -1,0 +1,71 @@
+name: CI - Tests and Lint
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+  push:
+    branches: [ develop ]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+          pip install pytest pytest-cov black flake8
+
+      - name: Run Black formatter check
+        run: |
+          cd backend
+          black --check .
+
+      - name: Run Flake8 linter
+        run: |
+          cd backend
+          flake8 app/ --max-line-length=100 --ignore=E203,W503
+
+      - name: Run tests
+        run: |
+          cd backend
+          pytest --cov=app --cov-report=xml --cov-report=html
+
+      - name: Upload coverage reports
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./backend/coverage.xml
+          flags: backend
+          name: backend-coverage
+
+  docker-build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build backend Docker image
+        run: |
+          docker build -t resume-backend:test ./backend
+
+      - name: Build frontend Docker image
+        run: |
+          docker build -t resume-frontend:test ./frontend
+
+      - name: Test Docker containers
+        run: |
+          docker run -d --name test-backend -p 8080:8080 resume-backend:test
+          sleep 5
+          curl -f http://localhost:8080/health || exit 1
+          docker stop test-backend
